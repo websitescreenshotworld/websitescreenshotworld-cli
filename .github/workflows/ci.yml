@@ -83,6 +83,12 @@ jobs:
         if: steps.published.outputs.already != 'true'
         run: npm ci
 
+      # npm reads package.json before the prepack build runs, and drops a "bin" entry whose file is not there
+      # yet ("No bin file found at dist/src/bin.js"): without this the package would ship without `wsw`.
+      - name: Build
+        if: steps.published.outputs.already != 'true'
+        run: npm run build
+
       - name: Publish
         if: steps.published.outputs.already != 'true'
         run: npm publish
