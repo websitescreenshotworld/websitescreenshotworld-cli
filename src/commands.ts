@@ -16,6 +16,7 @@ import {
 } from "./capture-flags.js";
 import { HELP } from "./help.js";
 import { UsageError, type Io } from "./io.js";
+import { RENDER_LINK_FLAGS, renderLink } from "./render-link.js";
 
 type Options = NonNullable<ParseArgsConfig["options"]>;
 
@@ -141,6 +142,21 @@ export const COMMANDS: Record<string, Command> = {
           : lines(catalog.proxyCountries),
       );
       return 0;
+    },
+  },
+
+  "render-link": {
+    flags: RENDER_LINK_FLAGS,
+    run(values, positionals, io) {
+      const url = onePositional(positionals, "a URL");
+      const link = renderLink(url, values, io);
+      if (values.json) io.stdout.write(json({ url: link }));
+      else if (values.html)
+        io.stdout.write(
+          `<img src="${link.replaceAll("&", "&amp;")}" alt="Screenshot of ${url.replaceAll('"', "&quot;")}">\n`,
+        );
+      else io.stdout.write(`${link}\n`);
+      return Promise.resolve(0);
     },
   },
 

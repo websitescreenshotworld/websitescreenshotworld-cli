@@ -4,6 +4,16 @@ All notable changes to the command line are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.2.0 - 2026-11-15
+
+Built on `@websitescreenshotworld/sdk` 0.4.0.
+
+### Added
+
+- `wsw render-link <url>`: prints a signed render link - a URL that is itself a screenshot - made locally from
+  `WSW_RENDER_SECRET` and the key's prefix (from `WSW_INSTANT_SNAP_API_KEY` or `--key-prefix`). `--html` prints an
+  `<img>` tag. Nothing is sent.
+
 ## 0.1.0 - 2026-11-15
 
 The first release, built on `@websitescreenshotworld/sdk` 0.3.0.

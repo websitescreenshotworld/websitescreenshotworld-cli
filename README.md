@@ -50,6 +50,7 @@ Instant Snap key "Laptop" (prefix 36c913bb136d), created by you@example.com.
 | `wsw get <capture-id>`      | Shows a capture as JSON, or downloads its file with `-o`              |
 | `wsw trigger <web-page-id>` | Captures an Auto Schedule web page now                                |
 | `wsw account`               | Shows whose key this is (`--auto-schedule` for the Auto Schedule key) |
+| `wsw render-link <url>`     | Prints a signed render link: a URL that is itself a screenshot        |
 | `wsw devices`               | Lists the phones and tablets `--device` accepts                       |
 | `wsw countries`             | Lists the countries `--country` accepts                               |
 | `wsw defaults`              | Shows the defaults and limits captures use                            |
@@ -121,6 +122,19 @@ everything else).
 
 `WSW_INSTANT_SNAP_BASE_URL` and `WSW_AUTO_SCHEDULE_BASE_URL` point `wsw` at another host, such as a local mock
 server in your tests.
+
+## Render links
+
+A render link is a signed URL that is itself a screenshot, for an `<img>` tag, an email or a social preview.
+`wsw render-link` makes one here and sends nothing; each view of the link that is not cached makes one capture.
+It needs the key's render secret (API Keys, Render links in the dashboard) in `WSW_RENDER_SECRET`, and takes the
+key's prefix from `WSW_INSTANT_SNAP_API_KEY` or `--key-prefix`:
+
+```sh
+export WSW_RENDER_SECRET=wsw_rsk_...
+wsw render-link https://example.com --format webp --thumb-width 400 --ttl 86400
+wsw render-link https://example.com --html   # an <img> tag
+```
 
 ## Built on the Node.js client
 

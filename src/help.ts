@@ -42,6 +42,7 @@ Other:
   get <capture-id>     Show a capture as JSON, or download its file with --output
   trigger <page-id>    Capture an Auto Schedule web page now
   account              Show whose key this is (--auto-schedule for the Auto Schedule key)
+  render-link <url>    Print a signed render link: a URL that is itself a screenshot
   devices              List the phones and tablets --device accepts
   countries            List the countries --country accepts
   defaults             Show the defaults and limits captures use
@@ -170,6 +171,38 @@ Options:
   --auto-schedule                Check the Auto Schedule key instead of the Instant Snap one.
   --json                         Print the answer as JSON.
   --timeout <seconds>            How long to wait for the answer. Default 30.
+`,
+
+  "render-link": `Usage: wsw render-link <url> [options]
+
+Prints a render link: a signed URL that is itself a screenshot, for an <img> tag, an email or a social
+preview. It is made here and sends nothing; each view of the link that is not cached makes one capture.
+
+  wsw render-link https://example.com --format webp --thumb-width 400
+
+Needs WSW_RENDER_SECRET, the key's render secret (API Keys, Render links), and the key's prefix: from
+--key-prefix, or from WSW_INSTANT_SNAP_API_KEY.
+
+Link:
+  --key-prefix <prefix>          The key's 12-character prefix, if WSW_INSTANT_SNAP_API_KEY is not its key.
+  --ttl <seconds>                How long a capture of the link is served from cache, 3600 to 2592000.
+                                 Default: a day.
+  -f, --format <format>          png (default), jpeg or webp.
+  --thumb-width <px>             Shrink the image to this width, 16 to 3840.
+  --html                         Print an <img> tag instead of the bare link.
+  --json                         Print { "url": ... } instead.
+
+Page:
+  --width <px>, --height <px>    The browser window. Default 1920 × 1080.
+  --scale <factor>               The device scale factor, 1 to 3.
+  --mobile, --device <name>      Emulate a phone or tablet ("wsw devices").
+  --full-page                    The whole page, not just the window.
+  --max-height <px>              The tallest a full-page image may be.
+  --zoom <percent>               50 to 100.
+  --allow-ads, --allow-pop-ups, --press-escape
+  --click <css>, --hide <css>, --hover <css>, --element <xpath>
+  --country <code>, --locale <tag>, --time-zone <zone>
+  --page-timeout <seconds>, --scroll-delay <ms>
 `,
 
   devices: `Usage: wsw devices [--json]

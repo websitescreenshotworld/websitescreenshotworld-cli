@@ -346,6 +346,78 @@ describe("pdf, video and markdown", () => {
   });
 });
 
+describe("render-link", () => {
+  const SECRET = "wsw_rsk_fixture-secret-not-for-production-000000000000";
+
+  test("prints a signed link for the key in the environment and sends nothing", async () => {
+    const api = fakeApi();
+
+    const code = await main(
+      [
+        "render-link",
+        "https://example.com",
+        "--format",
+        "webp",
+        "--full-page",
+        "--allow-ads",
+        "--page-timeout",
+        "20",
+        "--thumb-width",
+        "400",
+        "--ttl",
+        "3600",
+      ],
+      io(api.fetch, { WSW_RENDER_SECRET: SECRET }),
+    );
+
+    assert.equal(code, 0);
+    assert.equal(api.sent.length, 0);
+    const link = out.join("").trim();
+    assert.ok(
+      link.startsWith(
+        "https://instant.test/instant-snap/v1/render/000000000000/webp?block_ads=false&page_timeout_ms=20000&scroll_mode=scroll&thumb_width=400&ttl=3600&url=https%3A%2F%2Fexample.com&sig=",
+      ),
+      link,
+    );
+    assert.match(link, /&sig=[0-9a-f]{64}$/);
+  });
+
+  test("--html prints an image tag and --key-prefix names another key", async () => {
+    await main(
+      [
+        "render-link",
+        "https://example.com",
+        "--html",
+        "--key-prefix",
+        "abcdefabcdef",
+      ],
+      io(fakeApi().fetch, { WSW_RENDER_SECRET: SECRET }),
+    );
+
+    assert.match(
+      out.join(""),
+      /^<img src="https:\/\/instant\.test\/instant-snap\/v1\/render\/abcdefabcdef\/png\?url=https%3A%2F%2Fexample\.com&amp;sig=[0-9a-f]{64}" alt="Screenshot of https:\/\/example\.com">\n$/,
+    );
+  });
+
+  test("refuses without a render secret or with a format a link cannot have", async () => {
+    assert.equal(
+      await main(["render-link", "https://example.com"], io(fakeApi().fetch)),
+      2,
+    );
+    assert.match(err.join(""), /WSW_RENDER_SECRET/);
+
+    assert.equal(
+      await main(
+        ["render-link", "https://example.com", "--format", "pdf"],
+        io(fakeApi().fetch, { WSW_RENDER_SECRET: SECRET }),
+      ),
+      2,
+    );
+    assert.match(err.join(""), /--format takes png, jpeg or webp/);
+  });
+});
+
 describe("other commands", () => {
   test("account describes the key without showing it", async () => {
     const api = fakeApi(
@@ -556,6 +628,6 @@ describe("errors", () => {
     assert.match(printed, /Usage: wsw <command>/);
     assert.match(printed, /Usage: wsw pdf <url>/);
     assert.match(printed, /Usage: wsw screenshot <url>/);
-    assert.match(printed, /^0\.1\.0$/m);
+    assert.match(printed, /^0\.2\.0$/m);
   });
 });
