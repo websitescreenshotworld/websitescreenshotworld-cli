@@ -1,6 +1,6 @@
 {
   "name": "@websitescreenshotworld/cli",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Command line for Website Screenshot World: screenshots, PDFs, videos and page text from your terminal or CI",
   "keywords": [
     "screenshot",

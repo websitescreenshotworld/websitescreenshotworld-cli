@@ -628,6 +628,6 @@ describe("errors", () => {
     assert.match(printed, /Usage: wsw <command>/);
     assert.match(printed, /Usage: wsw pdf <url>/);
     assert.match(printed, /Usage: wsw screenshot <url>/);
-    assert.match(printed, /^0\.2\.0$/m);
+    assert.match(printed, /^0\.2\.1$/m);
   });
 });

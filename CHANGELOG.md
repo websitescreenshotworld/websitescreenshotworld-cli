@@ -4,7 +4,16 @@ All notable changes to the command line are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## 0.2.0 - 2026-11-15
+## 0.2.1 - 2026-11-15
+
+The first published 0.2 release: 0.2.0 was tagged but never reached npm (trusted publishing was not yet set up for the
+package, and the release workflow would have published it without the `wsw` command). Same code as 0.2.0.
+
+### Fixed
+
+- The release workflow builds before publishing, so the package keeps its `wsw` command.
+
+## 0.2.0 - 2026-11-15 (not published)
 
 Built on `@websitescreenshotworld/sdk` 0.4.0.
 
