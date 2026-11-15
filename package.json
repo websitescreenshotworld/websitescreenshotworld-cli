@@ -1,0 +1,61 @@
+{
+  "name": "@websitescreenshotworld/cli",
+  "version": "0.1.0",
+  "description": "Command line for Website Screenshot World: screenshots, PDFs, videos and page text from your terminal or CI",
+  "keywords": [
+    "screenshot",
+    "website-screenshot",
+    "cli",
+    "pdf",
+    "markdown",
+    "websitescreenshotworld"
+  ],
+  "homepage": "https://github.com/websitescreenshotworld/websitescreenshotworld-cli#readme",
+  "bugs": {
+    "url": "https://github.com/websitescreenshotworld/websitescreenshotworld-cli/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/websitescreenshotworld/websitescreenshotworld-cli.git"
+  },
+  "license": "MIT",
+  "author": "Silhouettec Solutions Private Limited <support@websitescreenshotworld.com>",
+  "type": "module",
+  "bin": {
+    "wsw": "dist/src/bin.js"
+  },
+  "exports": {
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/src",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "npm run clean && tsc -p tsconfig.build.json",
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "lint": "eslint . && prettier --check . && tsc --noEmit",
+    "format": "prettier --write .",
+    "pretest": "npm run clean && tsc -p tsconfig.build.json",
+    "test": "node --test dist/test/*.test.js",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@websitescreenshotworld/sdk": "0.3.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "22.20.5",
+    "eslint": "10.11.0",
+    "prettier": "3.9.9",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.70.1"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
