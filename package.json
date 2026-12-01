@@ -1,6 +1,6 @@
 {
   "name": "@websitescreenshotworld/cli",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Command line for Website Screenshot World: screenshots, PDFs, videos and page text from your terminal or CI",
   "keywords": [
     "screenshot",
@@ -44,7 +44,7 @@
     "prepack": "npm run build"
   },
   "dependencies": {
-    "@websitescreenshotworld/sdk": "0.4.0"
+    "@websitescreenshotworld/sdk": "0.5.0"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

@@ -4,6 +4,15 @@ All notable changes to the command line are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.2.2 - 2026-12-01
+
+Built on `@websitescreenshotworld/sdk` 0.5.0.
+
+### Added
+
+- `wsw get <capture-id>` prints `pageTitle` and `pageDescription` with the capture: the page's title, and its
+  description meta tag (or its `og:description` when it has no other). Both are `null` when the page has neither.
+
 ## 0.2.1 - 2026-11-15
 
 The first published 0.2 release: 0.2.0 was tagged but never reached npm (trusted publishing was not yet set up for the
